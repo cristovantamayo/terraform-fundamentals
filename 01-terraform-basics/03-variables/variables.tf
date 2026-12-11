@@ -10,6 +10,18 @@ variable "aws_profile" {
   default     = "tf014"
 }
 
+variable "aws_role_arn" {
+  type        = string
+  description = ""
+  default     = "arn:aws:iam::xxxxxxxxxxxx:role/TerraformExecutionRole"
+}
+
+variable "aws_session_name" {
+  type        = string
+  description = ""
+  default     = "TerraformExecutionSession"
+}
+
 variable "instance_ami" {
   type        = string
   description = ""
