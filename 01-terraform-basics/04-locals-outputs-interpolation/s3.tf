@@ -11,7 +11,6 @@ resource "aws_s3_object" "this" {
   content_type = "application/json"
 }
 
-
 resource "aws_s3_object" "random" {
   bucket       = aws_s3_bucket.this.bucket
   key          = "config/${random_pet.bucket.id}.json"
