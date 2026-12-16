@@ -1,0 +1,6 @@
+bucket       = "tfstate-xxxxxxxxxxxx"
+key          = "dev/01-using-remote-state/terraform.tfstate"
+region       = "us-east-2"
+profile      = "tf0git14-admin"
+encrypt      = true
+
