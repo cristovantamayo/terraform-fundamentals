@@ -27,8 +27,8 @@ resource "aws_s3_bucket" "remote-state" {
   tags = {
     Description = "Stores terraform remote state files"
     ManagedBy   = "Terraform"
-    Owner       = "Cleber Gasparoto"
-    CreatedAt   = "2021-01-24"
+    Owner       = "Cristovan Tamayo"
+    CreatedAt   = "2026-12-16"
   }
 }
 
