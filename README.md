@@ -34,7 +34,7 @@ This repository serves as both a **practical study lab** and a **reusable refere
 - **AWS Authentication Patterns:** Named AWS CLI profiles and IAM `assume_role` delegation.
 - **Expressions & State Introspection:** Local values, string interpolation, outputs, built-in functions (`filemd5`), and data sources (`aws_caller_identity`).
 - **Brownfield Adoption:** Importing pre-existing console-created AWS resources using Terraform's declarative `import` block and configuration generation.
-- **Remote State Management:** Bootstrapping a versioned S3 state bucket and configuring partial S3 backends with external `backend.hcl` files and server-side encryption.
+- **Remote State Management:** Bootstrapping a versioned S3 state bucket and configuring partial S3 backends with external `backend.hcl` files, server-side encryption, and native S3 state locking (`use_lockfile = true`).
 
 ---
 
@@ -78,8 +78,8 @@ terraform-fundamentals/
         │   └── variables.tf            # Region, profile, and environment variables
         └── 01-using-remote-state/
             ├── main.tf                 # Partial S3 backend block (backend "s3" {})
-            ├── backend.hcl             # External backend configuration (bucket, key, encrypt)
-            ├── ec2.tf                  # EC2 instance tracked in remote S3 state
+            ├── backend.hcl             # External backend configuration (bucket, key, encrypt, use_lockfile)
+            ├── state_test.tf           # Zero-cost terraform_data resource tracked in remote S3 state
             └── variables.tf            # Input variable definitions
 ```
 
@@ -101,7 +101,7 @@ terraform-fundamentals/
 | Module | AWS Resources | Concepts Practiced |
 | :--- | :--- | :--- |
 | **[`00-remote-state-bucket`](./02-intermediate-terraform/01-remote-state/00-remote-state-bucket)** | `aws_s3_bucket`, `aws_s3_bucket_versioning`, `aws_caller_identity` | Bootstrapping a dedicated remote state S3 bucket dynamically named with the AWS Account ID and enabling object versioning for state recovery. |
-| **[`01-using-remote-state`](./02-intermediate-terraform/01-remote-state/01-using-remote-state)** | `aws_instance` | Partial backend configuration (`backend "s3" {}`), externalizing backend settings in `backend.hcl` with `encrypt = true`, and storing Terraform state remotely in S3. |
+| **[`01-using-remote-state`](./02-intermediate-terraform/01-remote-state/01-using-remote-state)** | `terraform_data` (S3 backend) | Partial backend configuration (`backend "s3" {}`), externalizing backend settings in `backend.hcl` with `encrypt = true` and native S3 locking (`use_lockfile = true`), and storing Terraform state remotely in S3 with zero AWS compute cost. |
 
 ---
 
