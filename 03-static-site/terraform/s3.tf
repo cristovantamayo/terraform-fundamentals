@@ -10,7 +10,7 @@ module "logs" {
   source        = "github.com/chgasparoto/terraform-s3-object-notification"
   name          = "${local.domain}-logs"
   acl           = "log-delivery-write"
-  force_destroy = !local.has_domain
+  force_destroy = true
   tags          = local.common_tags
 }
 
@@ -25,7 +25,7 @@ module "website" {
   block_public_policy     = false
   ignore_public_acls      = false
   restrict_public_buckets = false
-  force_destroy           = !local.has_domain
+  force_destroy           = true
   tags                    = local.common_tags
 
   versioning = {
@@ -52,7 +52,7 @@ module "redirect" {
   block_public_policy     = false
   ignore_public_acls      = false
   restrict_public_buckets = false
-  force_destroy           = !local.has_domain
+  force_destroy           = true
   tags                    = local.common_tags
 
   website = {
