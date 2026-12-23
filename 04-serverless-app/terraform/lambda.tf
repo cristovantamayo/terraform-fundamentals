@@ -115,8 +115,7 @@ resource "aws_lambda_permission" "dynamo" {
   action        = "lambda:InvokeFunction"
   function_name = aws_lambda_function.dynamo.function_name
   principal     = "apigateway.amazonaws.com"
-  # TODO: Restringir para "${aws_api_gateway_rest_api.<api>.execution_arn}/*/*" quando api_gateway.tf for criado
-  source_arn = "arn:aws:execute-api:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:*/*"
+  source_arn    = "${aws_api_gateway_rest_api.this.execution_arn}/*/*"
 }
 
 resource "aws_lambda_permission" "sns" {
