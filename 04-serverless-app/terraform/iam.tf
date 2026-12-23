@@ -24,8 +24,7 @@ data "aws_iam_policy_document" "s3" {
     effect  = "Allow"
     actions = ["s3:GetObject"]
 
-    # TODO: Restringir para ["${aws_s3_bucket.<bucket>.arn}/*"] quando s3.tf for criado
-    resources = ["arn:aws:s3:::*/*"]
+    resources = ["${aws_s3_bucket.todo.arn}/*"]
   }
 
   statement {
@@ -33,10 +32,7 @@ data "aws_iam_policy_document" "s3" {
     effect  = "Allow"
     actions = ["sns:Publish"]
 
-    # TODO: Restringir para [aws_sns_topic.<topic>.arn] quando sns.tf for criado
-    resources = [
-      "arn:aws:sns:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:*"
-    ]
+    resources = [aws_sns_topic.this.arn]
   }
 }
 
