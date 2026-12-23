@@ -10,7 +10,7 @@ terraform {
 }
 
 provider "aws" {
-  region = "us-east-2"
+  region  = "us-east-2"
   profile = "tf014"
 }
 
@@ -19,7 +19,7 @@ resource "aws_s3_bucket" "my-test-bucket" {
   tags = {
     Name        = "My bucket"
     Environment = "Dev"
-    ManagedBy = "Terraform"
-    Owner = "Cristovan Tamayo"
+    ManagedBy   = "Terraform"
+    Owner       = "Cristovan Tamayo"
   }
 }
