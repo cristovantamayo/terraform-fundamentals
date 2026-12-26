@@ -48,12 +48,12 @@ variable "read_capacity" {
   }
 }
 
-variable "write_capacity" {
-  description = "DynamoDB write capacity units"
-  type        = number
-  default     = 3
+  variable "write_capacity" {
+    description = "DynamoDB write capacity units"
+    type        = number
+    default     = 3
 
-  validation {
+    validation {
     condition     = var.write_capacity > 0 && floor(var.write_capacity) == var.write_capacity
     error_message = "Invalid write capacity. Must be a positive integer greater than zero."
   }
