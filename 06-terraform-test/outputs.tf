@@ -12,3 +12,8 @@ output "dynamodb_table_name" {
   description = "Name of the DynamoDB users table"
   value       = aws_dynamodb_table.users.name
 }
+
+output "aws_region" {
+  description = "AWS Region"
+  value       = var.aws_region
+}
